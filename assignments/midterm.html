@@ -349,12 +349,179 @@ display: none;
 
 
 <h1 class="title toc-ignore">midterm</h1>
-<h4 class="date">2026-Oct-15, 03:14 PM</h4>
+<h4 class="date">2026-Oct-22, 04:01 PM</h4>
 
 </div>
 
 
-<p>boom boom pow!</p>
+<div id="examen-1" class="section level1">
+<h1>Examen 1</h1>
+<div id="jorge-i-overstreet-santaliz" class="section level3">
+<h3>Jorge I Overstreet Santaliz</h3>
+<pre class="r"><code># install.packages(&quot;aod&quot;)
+library(tidyverse)
+library(dplyr)
+library(aod)
+library(ggplot2)
+
+msleep &lt;- glimpse(msleep)
+storms &lt;- storms
+lizards &lt;- lizards</code></pre>
+</div>
+</div>
+<div id="mammals-sleep-dataset" class="section level1">
+<h1>Mammals sleep dataset</h1>
+<ol style="list-style-type: decimal">
+<li>Use filter() to subset msleep to only animals who are awake for at
+least 12 hours of the day. <br> Hint: “At least” like saying “greater
+than or equal to,” i.e. &gt;= <br></li>
+</ol>
+<pre class="r"><code>head(msleep)</code></pre>
+<pre><code>## # A tibble: 6 × 11
+##   name    genus vore  order conservation sleep_total sleep_rem sleep_cycle awake
+##   &lt;chr&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;              &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;
+## 1 Cheetah Acin… carni Carn… lc                  12.1      NA        NA      11.9
+## 2 Owl mo… Aotus omni  Prim… &lt;NA&gt;                17         1.8      NA       7  
+## 3 Mounta… Aplo… herbi Rode… nt                  14.4       2.4      NA       9.6
+## 4 Greate… Blar… omni  Sori… lc                  14.9       2.3       0.133   9.1
+## 5 Cow     Bos   herbi Arti… domesticated         4         0.7       0.667  20  
+## 6 Three-… Brad… herbi Pilo… &lt;NA&gt;                14.4       2.2       0.767   9.6
+## # ℹ 2 more variables: brainwt &lt;dbl&gt;, bodywt &lt;dbl&gt;</code></pre>
+<pre class="r"><code>filter(msleep, 
+       awake &gt;= 12)</code></pre>
+<pre><code>## # A tibble: 52 × 11
+##    name   genus vore  order conservation sleep_total sleep_rem sleep_cycle awake
+##    &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;              &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;
+##  1 Cow    Bos   herbi Arti… domesticated         4         0.7       0.667  20  
+##  2 North… Call… carni Carn… vu                   8.7       1.4       0.383  15.3
+##  3 Vespe… Calo… &lt;NA&gt;  Rode… &lt;NA&gt;                 7        NA        NA      17  
+##  4 Dog    Canis carni Carn… domesticated        10.1       2.9       0.333  13.9
+##  5 Roe d… Capr… herbi Arti… lc                   3        NA        NA      21  
+##  6 Goat   Capri herbi Arti… lc                   5.3       0.6      NA      18.7
+##  7 Guine… Cavis herbi Rode… domesticated         9.4       0.8       0.217  14.6
+##  8 Grivet Cerc… omni  Prim… lc                  10         0.7      NA      14  
+##  9 Star-… Cond… omni  Sori… lc                  10.3       2.2      NA      13.7
+## 10 Afric… Cric… omni  Rode… &lt;NA&gt;                 8.3       2        NA      15.7
+## # ℹ 42 more rows
+## # ℹ 2 more variables: brainwt &lt;dbl&gt;, bodywt &lt;dbl&gt;</code></pre>
+<ol start="2" style="list-style-type: decimal">
+<li>Use mutate() to create a new column called percent_day_awake that
+gives the percentage of the day that each species spends awake. Use
+select() with everything() at the end to verify your calculation. <br>
+Hint: A day has 24 hours. The column awake indicates the average hours a
+species is awake per day. Calculate the percentage with (col / 24) *
+100.</li>
+</ol>
+<pre class="r"><code>msleep %&gt;% 
+  mutate(percent_day_awake = awake/24 *100) %&gt;% 
+  select(everything())</code></pre>
+<pre><code>## # A tibble: 83 × 12
+##    name   genus vore  order conservation sleep_total sleep_rem sleep_cycle awake
+##    &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;              &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;
+##  1 Cheet… Acin… carni Carn… lc                  12.1      NA        NA      11.9
+##  2 Owl m… Aotus omni  Prim… &lt;NA&gt;                17         1.8      NA       7  
+##  3 Mount… Aplo… herbi Rode… nt                  14.4       2.4      NA       9.6
+##  4 Great… Blar… omni  Sori… lc                  14.9       2.3       0.133   9.1
+##  5 Cow    Bos   herbi Arti… domesticated         4         0.7       0.667  20  
+##  6 Three… Brad… herbi Pilo… &lt;NA&gt;                14.4       2.2       0.767   9.6
+##  7 North… Call… carni Carn… vu                   8.7       1.4       0.383  15.3
+##  8 Vespe… Calo… &lt;NA&gt;  Rode… &lt;NA&gt;                 7        NA        NA      17  
+##  9 Dog    Canis carni Carn… domesticated        10.1       2.9       0.333  13.9
+## 10 Roe d… Capr… herbi Arti… lc                   3        NA        NA      21  
+## # ℹ 73 more rows
+## # ℹ 3 more variables: brainwt &lt;dbl&gt;, bodywt &lt;dbl&gt;, percent_day_awake &lt;dbl&gt;</code></pre>
+</div>
+<div id="storm-tracks-data" class="section level1">
+<h1>Storm tracks data</h1>
+<ol start="3" style="list-style-type: decimal">
+<li>Use group_by() and summarise() to calculate the number of storms per
+year. Agrupa los datos por año y calcula el número de tormentas que
+ocurrieron cada año. <br> Hint group_by(col) groups the rows by time,
+and summarise(num_storms = n()) counts how many rows (storms) there are
+per year.</li>
+</ol>
+<pre class="r"><code>storms %&gt;% 
+  group_by(year) %&gt;% 
+  summarise(num_storms = n())</code></pre>
+<pre><code>## # A tibble: 50 × 2
+##     year num_storms
+##    &lt;dbl&gt;      &lt;int&gt;
+##  1  1975        238
+##  2  1976        126
+##  3  1977         92
+##  4  1978        152
+##  5  1979        324
+##  6  1980        335
+##  7  1981        311
+##  8  1982        111
+##  9  1983         88
+## 10  1984        342
+## # ℹ 40 more rows</code></pre>
+<ol start="4" style="list-style-type: decimal">
+<li>Use filter() to subset storms to only storms with wind speeds
+greater than 50 knots, then use arrange() to sort by wind descending.
+<br> Hint Use filter(col &gt; 50) to select strong storms, and
+arrange(desc(col)) to sort the results from highest to lowest.</li>
+</ol>
+<pre class="r"><code>storms %&gt;% 
+  filter(wind &gt; 50) %&gt;% 
+  arrange(desc(wind))</code></pre>
+<pre><code>## # A tibble: 7,406 × 13
+##    name     year month   day  hour   lat  long status    category  wind pressure
+##    &lt;chr&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;fct&gt;        &lt;dbl&gt; &lt;int&gt;    &lt;int&gt;
+##  1 Allen    1980     8     7    18  21.8 -86.4 hurricane        5   165      899
+##  2 Gilbert  1988     9    14     0  19.7 -83.8 hurricane        5   160      888
+##  3 Wilma    2005    10    19    12  17.3 -82.8 hurricane        5   160      882
+##  4 Dorian   2019     9     1    16  26.5 -77   hurricane        5   160      910
+##  5 Dorian   2019     9     1    18  26.5 -77.1 hurricane        5   160      910
+##  6 Allen    1980     8     5    12  15.9 -70.5 hurricane        5   155      932
+##  7 Allen    1980     8     7    12  21   -84.8 hurricane        5   155      910
+##  8 Allen    1980     8     8     0  22.2 -87.9 hurricane        5   155      920
+##  9 Allen    1980     8     9     6  25   -94.2 hurricane        5   155      909
+## 10 Gilbert  1988     9    14     6  19.9 -85.3 hurricane        5   155      889
+## # ℹ 7,396 more rows
+## # ℹ 2 more variables: tropicalstorm_force_diameter &lt;int&gt;,
+## #   hurricane_force_diameter &lt;int&gt;</code></pre>
+</div>
+<div id="a-comparison-of-site-preferences-of-two-species-of-lizard" class="section level1">
+<h1>A Comparison of Site Preferences of Two Species of Lizard</h1>
+<ol start="5" style="list-style-type: decimal">
+<li>Determine which Site and Diameter combination has the highest total
+grahami. <br> Hint: group_by(col1, col2) %&gt;% summarise(new_var =
+sum(var)) %&gt;% arrange(desc(new_var))</li>
+</ol>
+<pre class="r"><code>grahami_lizards &lt;- lizards %&gt;% 
+  group_by(Site, Diameter) %&gt;% 
+  summarise(grahami_t = sum(grahami)) %&gt;% 
+  arrange(desc(grahami_t))</code></pre>
+<pre><code>## `summarise()` has regrouped the output.
+## ℹ Summaries were computed grouped by Site and Diameter.
+## ℹ Output is grouped by Site.
+## ℹ Use `summarise(.groups = &quot;drop_last&quot;)` to silence this message.
+## ℹ Use `summarise(.by = c(Site, Diameter))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.</code></pre>
+<pre class="r"><code>grahami_lizards</code></pre>
+<pre><code>## # A tibble: 4 × 3
+## # Groups:   Site [2]
+##   Site  Diameter grahami_t
+##   &lt;fct&gt; &lt;fct&gt;        &lt;dbl&gt;
+## 1 Shade D &lt;= 2         220
+## 2 Shade D &gt; 2          122
+## 3 Sun   D &lt;= 2          65
+## 4 Sun   D &gt; 2           24</code></pre>
+<ol start="6" style="list-style-type: decimal">
+<li>Create a boxplot showing the distribution of opalinus counts under
+different light conditions (Sun vs. Shade) using ggplot2. Crea un
+boxplot que muestre la distribución del número de opalinus bajo
+diferentes condiciones de luz (Sun vs. Shade) utilizando ggplot2. Hint:
+Use ggplot(), aes(), and geom_boxplot(). Sugerencia: Usa ggplot(), aes()
+y geom_boxplot()</li>
+</ol>
+<pre class="r"><code>ggplot(data=lizards,
+       aes(x=Site, y= opalinus)) +
+  geom_boxplot(fill= &quot;FORESTGREEN&quot;)</code></pre>
+<p><img role="img" aria-label src="data:image/png;base64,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" alt width="672" /></p>
+</div>
 
 
 
