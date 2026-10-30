@@ -1,0 +1,70 @@
+---
+title: "rtutorial4"
+output: html_document
+date: "`r format(Sys.time(), '%Y-%b-%d, %I:%M %p')`"
+---
+
+# Jorge I Overstreet Santaliz
+## R tutorial - 4
+
+```{r, warning=FALSE, message=FALSE}
+library(tidyverse)
+library(lessR)
+library(readxl)
+library(BSDA)
+```
+
+Q1. Normality test / Prueba de normalidad
+
+```{r}
+butterflies <- read_excel("butterflies_pesticides.xlsx")
+head(butterflies)
+
+control <- filter(butterflies, Group=="group1")
+pesticide <- filter(butterflies, Group=="group2")
+#shapiro.test(butterflies$`Wing Length`)
+shapiro.test(control$`Wing Length`)
+shapiro.test(pesticide$`Wing Length`)
+```
+Para el control se ve que:
+p-value = 0.146
+para el grupo afectado se ve que:
+p-value = 0.6247
+Se rechaza la hipotesis nula para ambos asi que estan distribuidos normalmente <br>
+
+Q2. Equality of variances test / Prueba de igualdad de varianzas
+
+```{r}
+var.test(control$`Wing Length`, pesticide$`Wing Length`)
+```
+No hay varianza ya que 
+p-value = 0.005512 <br>
+
+Q3. Statistical test / Prueba estadística
+
+```{r}
+t.test(
+  control$`Wing Length`, pesticide$`Wing Length`,
+  alternative="two.sided",
+  mu=0,
+  paired=T,
+  var.equal= TRUE
+)
+```
+t = 5.8547 , p-value = 0.0000008243
+asi que hay unas diferencias significativa
+
+Q4. ggplot
+
+```{r}
+#new_butterflies <- butterflies %>% 
+#  pivot_longer(cols= c("Group", "Wing Length"),
+##               names_to= "condition",
+#               values_to= "values")
+ggplot(butterflies,
+       aes(x= Group, y=`Wing Length`)) +
+  geom_boxplot()
+```
+Q5. Summary paragraph
+
+A study was done where a group of butterflies were exposed to pesticides and a control group was not. The wing lenght of both of the groups was measured and statistically analized utilizing a shapiro test for normality, variance test for diferences and a standard two sided t test for comparison. It was found that shapiro test resulted in p= 0.146 for pesticide and p=0.6247 for control. Var.test resulted in p=0.005512. Finally the T test resulted in t = 5.8547 , p-value = 0.0000008243. This implies that the pesticides are affecting the wing length in butterflies by decresing their length. Which can alter their flight patterns and survivality. 
