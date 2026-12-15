@@ -48,7 +48,7 @@ library(ggplot2)
 # Exams
 
 ### [Midterm](assignments/midterm.html)
-### [Final](assignments/Untitled.html)
+### [Final](assignments/finalexam.html)
 
 <br><br>
 <br>
