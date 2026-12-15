@@ -1,0 +1,100 @@
+---
+title: "finalexam"
+output: html_document
+date: "`r format(Sys.time(), '%Y-%b-%d, %I:%M %p')`"
+---
+## Jorge I. Overstreet Santaliz <br>
+
+```{r, warning=FALSE, message=FALSE}
+library(ggplot2)
+library(dplyr)
+library(readxl)
+library(tidyverse)
+library(lessR)
+library(lsr)
+library(readxl)
+library(BSDA)
+library(RVAideMemoire) # shapiro.test
+library(car) # ncvTest
+library(coin) # effect size
+library(rstatix) 
+```
+
+### ANOVA <br>
+
+```{r}
+insect <- read.csv("insect_richness.csv") 
+head(insect)
+summary(insect)
+```
+```{r}
+ggplot(insect, aes(urbanType, Richness)) +
+  geom_boxplot()
+
+mod1 <- aov(Richness ~ urbanType, data= insect)
+summary(mod1)
+
+```
+Assumptions
+```{r}
+summary.lm(mod1)$r.squared
+par(mfrow= c(2,2))
+plot(mod1)
+shapiro.test(residuals(mod1))
+bartlett.test(Richness ~ urbanType, data= insect)
+
+```
+Post-hoc 
+```{r}
+TukeyHSD(mod1)
+plot(TukeyHSD(mod1))
+```
+<br>
+Insect diversity was evaluated on how it is influenced by different land use types in California. Utilizing insect traps across: dense-forest, developed areas, urban areas, and natural areas. A one way anova was utilized to evaluate difference between the different land use types and assumptions were corroborated with a shapiro test and a bartlett test, then a Tukey test was used to compare the means. Results show that there is difference between the groups where F(3/236) = 4.898, p-value = 0.00254, r^ = 0.05861809. However, it was found that the model did not pass the normality test as shapiro test had a p-value = 0.003671. Aditionally it was found that the variance between groups is homogeneous as bartlett test shows a p-value = 0.7508. Furthermore, a post hoc test was done in spite of the model failing the assumptions, where it was found that significant difference between groups existed between urban types one-eight with p-value = 0.01 and urban type one-nine with a p-value = 0.002. The results show that there is a possible influence of the urban types on insect richness but the values measured are not normal and cannot be fully explained by the model. 
+
+### t.test
+
+```{r}
+lizard <- read.csv("chap12e3HornedLizards.csv")
+head(lizard)
+summary(lizard)
+```
+```{r}
+byf.shapiro(squamosalHornLength~Survival, data=lizard)
+var.test(squamosalHornLength~Survival, data=lizard)
+
+t.test(
+  filter(lizard, Survival == "living")$squamosalHornLength, 
+  filter(lizard, Survival == "killed")$squamosalHornLength,
+  alternative = "two.sided",
+  mu = 0, 
+  paired = FALSE, 
+  var.equal = TRUE)
+
+cohensD(squamosalHornLength~Survival, data=lizard)
+
+```
+<br>
+Horn lenght of flat-tailed horned lizards were measured and compared between living and predated lizards. To analyze these data an independent two-tailed t-test was run to evaluate if there is significant difference between these groups. A significant difference was found where t(182) = 4.3494, p = 0.0000227, ES = 0.8679866. However it was found that the living samples do not follow a normal distribution. These results indicate that the predation of the lizards does affect the horn size. 
+
+### Simple Linear Regression
+
+```{r}
+smoke <- read_xlsx("smoke.xlsx")
+head(smoke)
+ggplot(smoke, aes(smoking, mortality)) +
+  geom_point() +
+  geom_smooth(method = lm, se=F)
+s_mod <- lm(mortality ~ smoking, data = smoke)
+summary(s_mod)
+
+residuals <- residuals(s_mod)
+boxplot(residuals)
+shapiro.test(residuals)
+
+par(mfrow=c(2,2))
+plot(s_mod)
+sum(residuals)
+```
+ <br> 
+ The relationship between cigarette consumption and lung cancer mortality was studied in 25 occupational groups in England. A linear regression was modeled to demonstrate how these factors interact, and the model was tested for normality and variability. It was found in the linear model that F(1,23)= 24.23, p-value = 5.658e-05, Multiple R-squared:  0.513. Therefore, the model suggests that smoking and mortality rates have a positive correlation, as seen with the significant p value and the model explaining ~50% of the values and the positive F value. 
